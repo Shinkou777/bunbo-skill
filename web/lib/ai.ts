@@ -23,7 +23,7 @@ export function modelFor(req: Request): Model | NextResponse {
   const key = keyFrom(req);
   if (!KEY_RE.test(key)) {
     return NextResponse.json(
-      { error: "要先填你自己的 Anthropic API key（左栏底部），sk-ant- 开头的那串", code: "NO_KEY" },
+      { error: "请先在左栏底部填你自己的 Anthropic API key，是 sk-ant- 开头的一长串", code: "NO_KEY" },
       { status: 401 }
     );
   }
@@ -67,7 +67,7 @@ export function aiError(e: unknown): NextResponse {
     return NextResponse.json({ error: "这个 key 的额度或频率到上限了，稍后再试", code: "RATE" }, { status: 429 });
   }
   if (status === 529 || status === 503) {
-    return NextResponse.json({ error: "Anthropic 那边暂时过载，等一会儿再点生成", code: "BUSY" }, { status: 503 });
+    return NextResponse.json({ error: "Anthropic 现在太忙，请等一会儿再生成", code: "BUSY" }, { status: 503 });
   }
   const msg = err?.message ? scrub(String(err.message)).slice(0, 300) : "生成失败";
   return NextResponse.json({ error: msg }, { status: 500 });
